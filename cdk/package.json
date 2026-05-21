@@ -1,0 +1,19 @@
+{
+  "name": "@demo/orders-api-cdk",
+  "version": "1.0.0",
+  "description": "CDK infrastructure for the orders API",
+  "scripts": {
+    "build": "tsc",
+    "deploy": "cdk deploy",
+    "synth": "cdk synth",
+    "destroy": "cdk destroy"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.130.0",
+    "constructs": "^10.3.0"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.130.0",
+    "typescript": "^5.4.0"
+  }
+}

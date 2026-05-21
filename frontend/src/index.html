@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders Dashboard</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; margin: 40px; background: #f5f5f5; }
+    .card { background: white; border-radius: 8px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #eee; }
+    th { font-size: 12px; color: #666; text-transform: uppercase; }
+    .status-pending { color: #d69e2e; }
+    .status-completed { color: #1d8102; }
+    h1 { color: #16191f; }
+    .endpoint { font-family: monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Orders API</h1>
+
+  <div class="card">
+    <h3>Endpoints</h3>
+    <table>
+      <tr><td><span class="endpoint">POST /orders</span></td><td>Create order</td><td>✅ Deployed</td></tr>
+      <tr><td><span class="endpoint">GET /orders/{id}</span></td><td>Get order</td><td>✅ Deployed</td></tr>
+      <tr><td><span class="endpoint">POST /orders/bulk</span></td><td>Bulk create</td><td>❌ Not implemented</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Recent Orders</h3>
+    <table>
+      <thead>
+        <tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Created</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ord-a1b2c3</td><td>cust-123</td><td>$44.97</td><td class="status-completed">completed</td><td>10 min ago</td></tr>
+        <tr><td>ord-d4e5f6</td><td>cust-456</td><td>$19.98</td><td class="status-pending">pending</td><td>5 min ago</td></tr>
+        <tr><td>ord-g7h8i9</td><td>cust-789</td><td>$124.50</td><td class="status-pending">pending</td><td>2 min ago</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
