@@ -30,16 +30,27 @@ export class OrdersApiStack extends cdk.Stack {
       environment: { TABLE_NAME: table.tableName },
     });
 
+    const bulkOrdersFn = new lambda.Function(this, "BulkOrders", {
+      runtime: lambda.Runtime.NODEJS_20_X,
+      handler: "bulk-orders.handler",
+      code: lambda.Code.fromAsset("../api/dist/src"),
+      timeout: cdk.Duration.seconds(10),
+      environment: { TABLE_NAME: table.tableName },
+    });
+
     table.grantWriteData(createOrderFn);
     table.grantReadData(getOrderFn);
+    table.grantWriteData(bulkOrdersFn);
 
-    // NOTE: No bulk endpoint yet — the agent will add POST /orders/bulk
     const api = new apigateway.RestApi(this, "OrdersApi", {
       restApiName: "Orders API",
     });
 
     const orders = api.root.addResource("orders");
     orders.addMethod("POST", new apigateway.LambdaIntegration(createOrderFn));
+
+    const bulk = orders.addResource("bulk");
+    bulk.addMethod("POST", new apigateway.LambdaIntegration(bulkOrdersFn));
 
     const order = orders.addResource("{orderId}");
     order.addMethod("GET", new apigateway.LambdaIntegration(getOrderFn));

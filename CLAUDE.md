@@ -21,7 +21,7 @@ REST API for managing customer orders. Built with API Gateway + Lambda + DynamoD
 |--------|------|---------|--------|
 | POST | /orders | create-order.ts | Deployed |
 | GET | /orders/{orderId} | get-order.ts | Deployed |
-| POST | /orders/bulk | — | Not implemented |
+| POST | /orders/bulk | bulk-orders.ts | Deployed |
 
 ## Development
 

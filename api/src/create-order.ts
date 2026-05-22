@@ -50,6 +50,8 @@ export async function handler(
     })
   );
 
+  console.log(JSON.stringify({ event: "order_created", orderId, customerId: input.customerId, total, itemCount: input.items.length }));
+
   return {
     statusCode: 201,
     body: JSON.stringify({ orderId, total, status: "pending", createdAt: now }),
