@@ -1,6 +1,16 @@
 import { handler } from "../src/create-order";
 import type { APIGatewayProxyEvent } from "aws-lambda";
 
+jest.mock("@aws-sdk/lib-dynamodb", () => {
+  const actual = jest.requireActual("@aws-sdk/lib-dynamodb");
+  return {
+    ...actual,
+    DynamoDBDocumentClient: { from: () => ({ send: jest.fn().mockResolvedValue({}) }) },
+  };
+});
+
+process.env.TABLE_NAME = "test-table";
+
 describe("POST /orders", () => {
   it("should return 400 if body is missing", async () => {
     const event = { body: null } as APIGatewayProxyEvent;

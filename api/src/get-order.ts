@@ -27,11 +27,13 @@ export async function handler(
   );
 
   if (!result.Item) {
+    console.log(JSON.stringify({ event: "order_not_found", orderId }));
     return {
       statusCode: 404,
       body: JSON.stringify({ error: "Order not found" }),
     };
   }
 
+  console.log(JSON.stringify({ event: "order_retrieved", orderId }));
   return { statusCode: 200, body: JSON.stringify(result.Item) };
 }
