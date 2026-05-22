@@ -17,7 +17,7 @@ export class OrdersApiStack extends cdk.Stack {
     const createOrderFn = new lambda.Function(this, "CreateOrder", {
       runtime: lambda.Runtime.NODEJS_20_X,
       handler: "create-order.handler",
-      code: lambda.Code.fromAsset("../api/dist"),
+      code: lambda.Code.fromAsset("../api/dist/src"),
       timeout: cdk.Duration.seconds(10),
       environment: { TABLE_NAME: table.tableName },
     });
@@ -25,7 +25,7 @@ export class OrdersApiStack extends cdk.Stack {
     const getOrderFn = new lambda.Function(this, "GetOrder", {
       runtime: lambda.Runtime.NODEJS_20_X,
       handler: "get-order.handler",
-      code: lambda.Code.fromAsset("../api/dist"),
+      code: lambda.Code.fromAsset("../api/dist/src"),
       timeout: cdk.Duration.seconds(10),
       environment: { TABLE_NAME: table.tableName },
     });
