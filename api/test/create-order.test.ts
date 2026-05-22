@@ -1,5 +1,17 @@
-import { handler } from "../src/create-order";
+import { mockClient } from "aws-sdk-client-mock";
+import { DynamoDBDocumentClient, PutCommand } from "@aws-sdk/lib-dynamodb";
 import type { APIGatewayProxyEvent } from "aws-lambda";
+
+const ddbMock = mockClient(DynamoDBDocumentClient);
+
+process.env.TABLE_NAME = "TestTable";
+
+import { handler } from "../src/create-order";
+
+beforeEach(() => {
+  ddbMock.reset();
+  ddbMock.on(PutCommand).resolves({});
+});
 
 describe("POST /orders", () => {
   it("should return 400 if body is missing", async () => {
